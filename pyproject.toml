@@ -39,9 +39,11 @@ Homepage = "http://pdsim.sourceforge.net"
 
 [dependency-groups]
 dev = [
-    "sphinx>=8.0",
-    "nbsphinx",
-    "sphinx-bootstrap-theme",
+    # Docs toolchain: Sphinx >=9.2 is needed for docutils >=0.23.1 (security
+    # fixes), and Sphinx 9.2 requires Python >=3.13.
+    "sphinx>=9.2; python_version >= '3.13'",
+    "nbsphinx; python_version >= '3.13'",
+    "sphinx-bootstrap-theme; python_version >= '3.13'",
     "ipython",
     "ipykernel",
     "wxPython",
